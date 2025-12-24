@@ -5,17 +5,76 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="style.css" />
-    <title>Random Animals</title>
+    <title>Random Fox Generator</title>
   </head>
   <body>
-    <div class="results">
-      <div id="fox_result" class="result">
-        <p>Random Fox Placeholder</p>
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+      <span class="theme-icon">🌙</span>
+    </button>
+
+    <div class="card">
+      <header class="card-header">
+        <h1 class="title">Random Fox Generator</h1>
+        <p class="subtitle">Click the button to see a random fox 🦊</p>
+      </header>
+      
+      <div class="image-container">
+        <div id="fox_result" class="fox-result">
+          <!-- Skeleton Loader -->
+          <div id="skeleton-loader" class="skeleton-loader hidden">
+            <div class="skeleton-shimmer"></div>
+          </div>
+          
+          <!-- Placeholder -->
+          <div class="placeholder">
+            <p>No fox yet</p>
+          </div>
+          
+          <!-- Favorite Button Overlay -->
+          <button id="favorite-btn" class="favorite-btn hidden" aria-label="Add to favorites">
+            <span class="heart-icon">❤️</span>
+          </button>
+        </div>
+      </div>
+      
+      <!-- View Counter -->
+      <div class="view-counter">
+        <p id="view-count">Foxes viewed: 0</p>
+      </div>
+      
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button id="download-btn" class="action-button download-button hidden" disabled>
+          Download Image
+        </button>
+        <button id="view-favorites-btn" class="action-button favorites-button">
+          View Favorites (<span id="favorites-count">0</span>)
+        </button>
+      </div>
+      
+      <div class="button-container">
+        <button id="fox_btn" class="fox-button">Get Fox</button>
+      </div>
+      
+      <footer class="card-footer">
+        <p>Powered by randomfox.ca API</p>
+      </footer>
+    </div>
+
+    <!-- Favorites Modal -->
+    <div id="favorites-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Favorite Foxes</h2>
+          <button id="close-modal" class="close-button" aria-label="Close modal">×</button>
+        </div>
+        <div id="favorites-grid" class="favorites-grid">
+          <p class="no-favorites">No favorites yet. Start saving your favorite foxes! 🦊</p>
+        </div>
       </div>
     </div>
-    <div class="buttons">
-      <button id="fox_btn">Get Fox</button>
-    </div>
+
     <script src="script.js" defer></script>
   </body>
 </html>
